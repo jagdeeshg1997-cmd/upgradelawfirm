@@ -1,0 +1,27 @@
+# Upgrade Law Firm — Hostinger (Apache/LiteSpeed) settings
+Options -Indexes
+RewriteEngine On
+
+# Force HTTPS and the www address (matches the site's canonical URLs)
+RewriteCond %{HTTP_HOST} ^upgradelawfirm\.in$ [NC]
+RewriteRule ^ https://www.upgradelawfirm.in%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Keep repository-only files private
+RewriteRule ^(tools|docs|\.git)(/|$) - [F,L]
+RewriteRule ^README\.md$ - [F,L]
+
+# Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
