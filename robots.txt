@@ -3,4 +3,4 @@ Allow: /
 Disallow: /tools/
 Disallow: /docs/
 
-Sitemap: https://www.upgradelawfirm.in/sitemap.xml
+Sitemap: https://www.upgradelaw.in/sitemap.xml
