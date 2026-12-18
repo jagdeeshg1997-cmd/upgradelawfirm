@@ -3,8 +3,8 @@ Options -Indexes
 RewriteEngine On
 
 # Force HTTPS and the www address (matches the site's canonical URLs)
-RewriteCond %{HTTP_HOST} ^upgradelawfirm\.in$ [NC]
-RewriteRule ^ https://www.upgradelawfirm.in%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^upgradelaw\.in$ [NC]
+RewriteRule ^ https://www.upgradelaw.in%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 

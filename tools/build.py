@@ -54,7 +54,7 @@ WA = "917604833814"
 EMAIL = ""
 E = lambda html: html if EMAIL else ""
 ADDRESS = "No. 95/1, Taluk Office Road,<br>Hosur – 635109, Tamil Nadu"
-SITE = "https://www.upgradelawfirm.in"
+SITE = "https://www.upgradelaw.in"
 CITIES = ["Hosur", "Bangalore", "Chennai", "Coimbatore", "Salem", "Madurai", "Dharmapuri", "Dindigul", "Mysore"]
 HOURS = "Monday – Saturday, 9.30 AM – 6.30 PM"
 LEAD = dict(name="M. Vijaybalaji", quals="BBA., LL.B. (Hons.), MBL., MBA.", roles=["Advocate, Madras High Court", "Trademark Attorney"],
@@ -209,7 +209,7 @@ def footer():
           {E(f'<li>{I["mail"]}<a href="mailto:{EMAIL}">{EMAIL}</a></li>')}
           <li>{I["pin"]}<span>{ADDRESS}</span></li>
           <li>{I["clock"]}<span>{HOURS}</span></li>
-          <li>{I["globe"]}<a href="{SITE}">www.upgradelawfirm.in</a></li>
+          <li>{I["globe"]}<a href="{SITE}">www.upgradelaw.in</a></li>
         </ul>
       </div>
     </div>

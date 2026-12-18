@@ -1,6 +1,6 @@
 # Upgrade Law Firm website
 
-Static website for **Upgrade Law Firm** (www.upgradelawfirm.in). Plain HTML, CSS and JavaScript; no build step is needed to host it.
+Static website for **Upgrade Law Firm** (www.upgradelaw.in). Plain HTML, CSS and JavaScript; no build step is needed to host it.
 
 ## Structure
 - `*.html` — the six pages (home, about, services, team, land legal opinion, contact)
