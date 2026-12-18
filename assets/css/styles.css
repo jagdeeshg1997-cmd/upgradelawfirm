@@ -970,3 +970,18 @@ a.site-credit img { height: 22px; width: auto; }
   .mega strong { font-size: .85rem; }
   .mega-cols { gap: .4rem 1rem; }
 }
+/* Keep the brand colours when phone browsers force dark mode */
+:root { color-scheme: only light; }
+
+/* Compact menu (phones, tablets, small laptops) */
+@media (max-width: 1200px) {
+  .nav { padding: .15rem 1rem .75rem; }
+  .nav a.nav-link { padding: .55rem .1rem; font-size: .92rem; }
+  .has-mega .mega-toggle { width: 36px; height: 36px; }
+  .nav .nav-cta-mobile { margin-top: .65rem; min-height: 40px; padding: .45rem 1rem; font-size: .88rem; }
+}
+/* Tablets / desktop-site mode: a small panel on the right instead of a full-width sheet */
+@media (min-width: 641px) and (max-width: 1200px) {
+  .nav { left: auto; right: max(1rem, calc((100vw - 1200px) / 2)); width: 320px; border: 1px solid var(--color-border); border-top: 0; border-radius: 0 0 14px 14px; box-shadow: 0 24px 48px -20px rgba(33,31,32,.35); max-height: calc(100vh - var(--header-h) - 1rem); }
+  .mega-cols { grid-template-columns: 1fr; }
+}

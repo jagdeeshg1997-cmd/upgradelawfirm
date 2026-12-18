@@ -76,6 +76,8 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 1200 && nav.classList.contains('is-open')) setOpen(false); });
+    // Tap anywhere outside the menu to close it
+    document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
   }
 
   // Stagger siblings that reveal together

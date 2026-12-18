@@ -127,7 +127,8 @@ def head(title, desc, page):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261218c">
 </head>
 <body data-page="{page.replace('.html', '')}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -242,7 +243,7 @@ def footer():
     </div>
   </div>
 </div>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=20261218c" defer></script>
 </body>
 </html>
 '''
