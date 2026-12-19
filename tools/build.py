@@ -103,7 +103,7 @@ PRACTICES = [
 ]
 SERVICE_OPTIONS = [p["title"] for p in PRACTICES] + ["Other / not sure"]
 
-NAV = [("index.html", "Home"), ("about.html", "About"), ("practice-areas.html", "Services"), ("team.html", "Our Team"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("about.html", "About"), ("practice-areas.html", "Services"), ("team.html", "Our Team"), ("careers.html", "Careers"), ("contact.html", "Contact")]
 
 def head(title, desc, page):
     canon = SITE + "/" + ("" if page == "index.html" else page)
@@ -128,7 +128,7 @@ def head(title, desc, page):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="only light">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261219b">
 </head>
 <body data-page="{page.replace('.html', '')}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -154,7 +154,6 @@ def header(page):
   <div class="container topbar-inner">
     <span class="topbar-loc">{I["clock"]}{HOURS}</span>
     <div class="topbar-links">
-      <a class="topbar-careers" href="careers.html">{I["briefcase"]}Careers</a>
       <a href="tel:{PHONE_TEL}">{I["phone"]}{PHONE_DISPLAY}</a>
       {E(f'<a href="mailto:{EMAIL}">{I["mail"]}{EMAIL}</a>')}
       <a href="https://wa.me/{WA}" target="_blank" rel="noopener">{I["wa"]}WhatsApp</a>
@@ -245,7 +244,7 @@ def footer():
     </div>
   </div>
 </div>
-<script src="assets/js/main.js?v=20261219a" defer></script>
+<script src="assets/js/main.js?v=20261219b" defer></script>
 </body>
 </html>
 '''
