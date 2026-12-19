@@ -328,7 +328,7 @@
       if (bad.length) { status.textContent = 'Please complete the highlighted fields.'; cForm.elements[bad[0]].focus(); return; }
       var f = cForm.elements;
       var txt = 'Job application: ' + f.role.value + '\n\nName: ' + f.name.value.trim() + '\nPhone: ' + f.phone.value.trim() +
-        '\nQualification: ' + f.qual.value.trim() + '\nExperience: ' + f.exp.value + (f.city.value.trim() ? '\nCity: ' + f.city.value.trim() : '') +
+        '\nQualification: ' + f.qual.value.trim() + '\nExperience: ' + f.exp.value + (f.city.value.trim() ? '\nCity: ' + f.city.value.trim() : '') + (f.loc.value ? '\nPreferred location: ' + f.loc.value : '') +
         (f.message.value.trim() ? '\n\nAbout me: ' + f.message.value.trim() : '') + '\n\nI will attach my resume in this chat.';
       if (window.ULF) ULF.track('career_apply_submit', { channel: 'whatsapp', zone: 'careers', position: f.role.value });
       openExternal('https://wa.me/' + cForm.getAttribute('data-whatsapp') + '?text=' + encodeURIComponent(txt));

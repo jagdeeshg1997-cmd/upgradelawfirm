@@ -128,7 +128,7 @@ def head(title, desc, page):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="only light">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261219b">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261219c">
 </head>
 <body data-page="{page.replace('.html', '')}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -244,7 +244,7 @@ def footer():
     </div>
   </div>
 </div>
-<script src="assets/js/main.js?v=20261219b" defer></script>
+<script src="assets/js/main.js?v=20261219c" defer></script>
 </body>
 </html>
 '''
@@ -732,20 +732,20 @@ write("contact.html", contact, "Contact & Book a Consultation | Upgrade Law Firm
 
 # ---------- CAREERS ----------
 JOBS = [
-    dict(id="paralegal", title="Paralegal", icon="list",
+    dict(id="paralegal", title="Paralegal", icon="list", where="Remote or any of our branches",
          summary="Support our advocates with drafting, documentation, filings and follow-up at courts and government offices.",
          resp=["Draft and proofread notices, petitions, affidavits, agreements and applications under an advocate's guidance",
                "Prepare and organise case files, briefs and document checklists",
                "Collect and check property documents such as sale deeds, EC, patta, chitta and FMB sketches for title verification",
-               "File papers and follow up at courts, the Sub-Registrar office, the Taluk office and other government offices",
+               "File papers and follow up at courts, Sub-Registrar offices, Taluk offices and other government offices in your area",
                "Assist with trademark, company, GST and FSSAI filings on government portals",
                "Keep the case diary, hearing dates and client updates current"],
          req=["Law degree (completed or in the final year), a diploma in law or paralegal studies, or a graduate with legal office experience",
               "Good written English and Tamil; Kannada is an advantage",
               "Comfortable with MS Word, Excel and online government portals",
               "Organised, careful with detail and able to keep client information confidential",
-              "Willing to visit courts and government offices in and around Hosur"]),
-    dict(id="crm", title="Customer Relationship Manager", icon="users",
+              "Able to work remotely or from any of our branches, and visit courts and government offices near you when needed"]),
+    dict(id="crm", title="Customer Relationship Manager", icon="users", where="Hosur head office",
          summary="Be the first point of contact for our clients, guide each enquiry to the right advocate and keep clients informed.",
          resp=["Answer calls, WhatsApp messages and website enquiries promptly and professionally",
                "Understand each client's need and route it to the right advocate or team member",
@@ -768,7 +768,7 @@ def job_card(j):
     <div class="icon-box">{I[j['icon']]}</div>
     <div>
       <h2>{j['title']}</h2>
-      <ul class="job-meta"><li>{I['pin']}Hosur head office</li><li>{I['clock']}Full time</li></ul>
+      <ul class="job-meta"><li>{I['pin']}{j['where']}</li><li>{I['clock']}Full time</li></ul>
     </div>
   </div>
   <p class="job-summary">{j['summary']}</p>
@@ -782,7 +782,7 @@ jobopts = "".join(f'<option value="{j["title"]}">{j["title"]}</option>' for j in
 jump = "".join(f'<a href="#{j["id"]}">{I[j["icon"]]}{j["title"]}</a>' for j in JOBS)
 cards = "".join(job_card(j) for j in JOBS)
 email_li = E(f'<li><div class="icon-box">{I["mail"]}</div><div><span class="label">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>')
-careers_body = page_hero("Careers", "Careers", "Join Upgrade Law Firm", "We are hiring for two roles at our Hosur head office. Read the details below and apply in a minute.") + f"""
+careers_body = page_hero("Careers", "Careers", "Join Upgrade Law Firm", "We are hiring for two roles: a Paralegal (remote or at any of our branches) and a Customer Relationship Manager at our Hosur head office.") + f"""
 <section class="section">
   <div class="container">
     <div class="job-jump reveal">{jump}</div>
@@ -811,7 +811,8 @@ careers_body = page_hero("Careers", "Careers", "Join Upgrade Law Firm", "We are 
           <div class="field full"><label for="c-role">Position <span class="req">*</span></label><select id="c-role" name="role" required><option value="">Select a position</option>{jobopts}</select><p class="error">Please choose a position.</p></div>
           <div class="field"><label for="c-qual">Qualification <span class="req">*</span></label><input id="c-qual" name="qual" type="text" required><p class="error">Please enter your qualification.</p></div>
           <div class="field"><label for="c-exp">Experience</label><select id="c-exp" name="exp"><option>Fresher</option><option>Less than 1 year</option><option>1 to 3 years</option><option>More than 3 years</option></select></div>
-          <div class="field full"><label for="c-city">Current city</label><input id="c-city" name="city" type="text" autocomplete="address-level2"></div>
+          <div class="field"><label for="c-city">Current city</label><input id="c-city" name="city" type="text" autocomplete="address-level2"></div>
+          <div class="field"><label for="c-loc">Preferred location</label><select id="c-loc" name="loc"><option value="">No preference</option><option>Remote</option>{"".join(f"<option>{c}</option>" for c in CITIES)}</select></div>
           <div class="field full"><label for="c-msg">About you</label><textarea id="c-msg" name="message" placeholder="A few lines about your experience and why this role suits you"></textarea></div>
         </div>
         <div class="form-actions" style="margin-top:1.25rem"><button class="btn btn--dark" type="submit">{I["wa"]} Apply via WhatsApp</button></div>
