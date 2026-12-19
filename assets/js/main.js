@@ -306,6 +306,36 @@
     });
   }
 
+
+  // Careers: pick the role from "Apply" buttons, send the application via WhatsApp
+  var cForm = document.getElementById('career-form');
+  if (cForm) {
+    var roleSel = cForm.querySelector('#c-role');
+    document.querySelectorAll('[data-apply]').forEach(function (b) {
+      b.addEventListener('click', function () { roleSel.value = b.getAttribute('data-apply'); });
+    });
+    var cFields = ['name', 'phone', 'role', 'qual'];
+    var cCheck = function (n) {
+      var el = cForm.elements[n], v = el.value.trim();
+      var ok = n === 'phone' ? /^[+\d][\d\s-]{7,}$/.test(v) : v.length > 0;
+      el.closest('.field').classList.toggle('has-error', !ok);
+      return ok;
+    };
+    cForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = cFields.filter(function (n) { return !cCheck(n); });
+      var status = cForm.querySelector('.form-status');
+      if (bad.length) { status.textContent = 'Please complete the highlighted fields.'; cForm.elements[bad[0]].focus(); return; }
+      var f = cForm.elements;
+      var txt = 'Job application: ' + f.role.value + '\n\nName: ' + f.name.value.trim() + '\nPhone: ' + f.phone.value.trim() +
+        '\nQualification: ' + f.qual.value.trim() + '\nExperience: ' + f.exp.value + (f.city.value.trim() ? '\nCity: ' + f.city.value.trim() : '') +
+        (f.message.value.trim() ? '\n\nAbout me: ' + f.message.value.trim() : '') + '\n\nI will attach my resume in this chat.';
+      if (window.ULF) ULF.track('career_apply_submit', { channel: 'whatsapp', zone: 'careers', position: f.role.value });
+      openExternal('https://wa.me/' + cForm.getAttribute('data-whatsapp') + '?text=' + encodeURIComponent(txt));
+      status.textContent = 'WhatsApp is opening with your application. Please attach your resume before sending.';
+    });
+  }
+
   // Team photos: show assets/img/team/<name>.jpg when it exists, initials otherwise
   document.querySelectorAll('.avatar[data-photo]').forEach(function (av) {
     var img = new Image();

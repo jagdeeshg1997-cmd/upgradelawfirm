@@ -128,7 +128,7 @@ def head(title, desc, page):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="only light">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261218c">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
 </head>
 <body data-page="{page.replace('.html', '')}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -154,6 +154,7 @@ def header(page):
   <div class="container topbar-inner">
     <span class="topbar-loc">{I["clock"]}{HOURS}</span>
     <div class="topbar-links">
+      <a class="topbar-careers" href="careers.html">{I["briefcase"]}Careers</a>
       <a href="tel:{PHONE_TEL}">{I["phone"]}{PHONE_DISPLAY}</a>
       {E(f'<a href="mailto:{EMAIL}">{I["mail"]}{EMAIL}</a>')}
       <a href="https://wa.me/{WA}" target="_blank" rel="noopener">{I["wa"]}WhatsApp</a>
@@ -198,6 +199,7 @@ def footer():
           <li><a href="about.html">About us</a></li>
           <li><a href="team.html">Our team</a></li>
           <li><a href="land-legal-opinion.html">Documents for legal opinion</a></li>
+          <li><a href="careers.html">Careers</a></li>
           <li><a href="contact.html">Contact &amp; consultation</a></li>
         </ul>
         <h4 style="margin-top:1.75rem">Our presence</h4>
@@ -243,7 +245,7 @@ def footer():
     </div>
   </div>
 </div>
-<script src="assets/js/main.js?v=20261218c" defer></script>
+<script src="assets/js/main.js?v=20261219a" defer></script>
 </body>
 </html>
 '''
@@ -728,4 +730,98 @@ contact = page_hero("Contact", "Contact us", "Book a consultation", "Tell us bri
 '''
 write("contact.html", contact, "Contact & Book a Consultation | Upgrade Law Firm, Hosur",
       "Contact Upgrade Law Firm, No. 95/1, Taluk Office Road, Hosur 635109. Call or WhatsApp +91 76048 33814 to book a consultation.")
+
+# ---------- CAREERS ----------
+JOBS = [
+    dict(id="paralegal", title="Paralegal", icon="list",
+         summary="Support our advocates with drafting, documentation, filings and follow-up at courts and government offices.",
+         resp=["Draft and proofread notices, petitions, affidavits, agreements and applications under an advocate's guidance",
+               "Prepare and organise case files, briefs and document checklists",
+               "Collect and check property documents such as sale deeds, EC, patta, chitta and FMB sketches for title verification",
+               "File papers and follow up at courts, the Sub-Registrar office, the Taluk office and other government offices",
+               "Assist with trademark, company, GST and FSSAI filings on government portals",
+               "Keep the case diary, hearing dates and client updates current"],
+         req=["Law degree (completed or in the final year), a diploma in law or paralegal studies, or a graduate with legal office experience",
+              "Good written English and Tamil; Kannada is an advantage",
+              "Comfortable with MS Word, Excel and online government portals",
+              "Organised, careful with detail and able to keep client information confidential",
+              "Willing to visit courts and government offices in and around Hosur"]),
+    dict(id="crm", title="Customer Relationship Manager", icon="users",
+         summary="Be the first point of contact for our clients, guide each enquiry to the right advocate and keep clients informed.",
+         resp=["Answer calls, WhatsApp messages and website enquiries promptly and professionally",
+               "Understand each client's need and route it to the right advocate or team member",
+               "Schedule consultations and manage the appointment calendar",
+               "Collect documents and information from clients and track what is pending",
+               "Give clients regular updates on the status of their matters",
+               "Keep client records and enquiry status up to date in the firm's CRM",
+               "Follow up on fees, payments and client feedback"],
+         req=["Graduate in any discipline",
+              "Experience in client service, front office or relationship management is preferred",
+              "Clear spoken English and Tamil; Kannada or Hindi is an advantage",
+              "Polite, patient and well organised",
+              "Comfortable with phones, WhatsApp Business and spreadsheets or CRM tools",
+              "Discreet with confidential client information"]),
+]
+def job_card(j):
+    li = lambda xs: "".join(f"<li>{I['check']}<span>{x}</span></li>" for x in xs)
+    return f"""<article class="job reveal" id="{j['id']}">
+  <div class="job-head">
+    <div class="icon-box">{I[j['icon']]}</div>
+    <div>
+      <h2>{j['title']}</h2>
+      <ul class="job-meta"><li>{I['pin']}Hosur head office</li><li>{I['clock']}Full time</li></ul>
+    </div>
+  </div>
+  <p class="job-summary">{j['summary']}</p>
+  <div class="job-cols">
+    <div><h3>What you'll do</h3><ul class="job-list">{li(j['resp'])}</ul></div>
+    <div><h3>What we look for</h3><ul class="job-list">{li(j['req'])}</ul></div>
+  </div>
+  <a class="btn btn--dark" href="#apply" data-apply="{j['title']}" data-track="career_apply_click">Apply for this role {I['arrow']}</a>
+</article>"""
+jobopts = "".join(f'<option value="{j["title"]}">{j["title"]}</option>' for j in JOBS)
+jump = "".join(f'<a href="#{j["id"]}">{I[j["icon"]]}{j["title"]}</a>' for j in JOBS)
+cards = "".join(job_card(j) for j in JOBS)
+email_li = E(f'<li><div class="icon-box">{I["mail"]}</div><div><span class="label">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>')
+careers_body = page_hero("Careers", "Careers", "Join Upgrade Law Firm", "We are hiring for two roles at our Hosur head office. Read the details below and apply in a minute.") + f"""
+<section class="section">
+  <div class="container">
+    <div class="job-jump reveal">{jump}</div>
+    <div class="jobs">
+      {cards}
+    </div>
+  </div>
+</section>
+<section class="section section--alt" id="apply">
+  <div class="container apply-grid">
+    <div class="reveal">
+      <span class="eyebrow">Apply</span>
+      <h2>Send your application</h2>
+      <p>Fill in the form and WhatsApp opens with your details ready to send. Please attach your resume (PDF) in the same chat.</p>
+      <ul class="contact-list">
+        <li><div class="icon-box">{I["wa"]}</div><div><span class="label">WhatsApp</span><a href="https://wa.me/{WA}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></div></li>
+        {email_li}
+        <li><div class="icon-box">{I["pin"]}</div><div><span class="label">Office</span><address>{ADDRESS}</address></div></li>
+      </ul>
+    </div>
+    <div class="form-card reveal">
+      <form id="career-form" novalidate data-whatsapp="{WA}">
+        <div class="form-grid">
+          <div class="field"><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="name" type="text" autocomplete="name" required><p class="error">Please enter your name.</p></div>
+          <div class="field"><label for="c-phone">Phone <span class="req">*</span></label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><p class="error">Please enter a valid phone number.</p></div>
+          <div class="field full"><label for="c-role">Position <span class="req">*</span></label><select id="c-role" name="role" required><option value="">Select a position</option>{jobopts}</select><p class="error">Please choose a position.</p></div>
+          <div class="field"><label for="c-qual">Qualification <span class="req">*</span></label><input id="c-qual" name="qual" type="text" required><p class="error">Please enter your qualification.</p></div>
+          <div class="field"><label for="c-exp">Experience</label><select id="c-exp" name="exp"><option>Fresher</option><option>Less than 1 year</option><option>1 to 3 years</option><option>More than 3 years</option></select></div>
+          <div class="field full"><label for="c-city">Current city</label><input id="c-city" name="city" type="text" autocomplete="address-level2"></div>
+          <div class="field full"><label for="c-msg">About you</label><textarea id="c-msg" name="message" placeholder="A few lines about your experience and why this role suits you"></textarea></div>
+        </div>
+        <div class="form-actions" style="margin-top:1.25rem"><button class="btn btn--dark" type="submit">{I["wa"]} Apply via WhatsApp</button></div>
+        <p class="form-status" role="status" aria-live="polite" style="margin-top:.75rem"></p>
+      </form>
+    </div>
+  </div>
+</section>
+"""
+write("careers.html", careers_body, "Careers | Upgrade Law Firm, Hosur",
+      "Job openings at Upgrade Law Firm, Hosur: Paralegal and Customer Relationship Manager. Read the role details and apply via WhatsApp.")
 print("ok")
